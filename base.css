@@ -50,17 +50,13 @@
   --gutter:clamp(var(--s4),5vw,var(--s6));
   padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
+/* Thème sombre : automatique, selon le réglage de l'appareil (pas de bouton ni de réglage forcé) */
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
+  :root{
     --bg:color-mix(in oklab,var(--accent) 8%,#000); --bg2:color-mix(in oklab,var(--accent) 16%,#000);
     --fg:#E8F4F3; --mute:color-mix(in oklab,var(--fg) 66%,var(--bg)); --line:color-mix(in oklab,var(--fg) 18%,var(--bg));
     --link:var(--accent); --deep:color-mix(in oklab,var(--accent) 26%,#000); color-scheme:dark;
   }
-}
-:root[data-theme="dark"]{
-  --bg:color-mix(in oklab,var(--accent) 8%,#000); --bg2:color-mix(in oklab,var(--accent) 16%,#000);
-  --fg:#E8F4F3; --mute:color-mix(in oklab,var(--fg) 66%,var(--bg)); --line:color-mix(in oklab,var(--fg) 18%,var(--bg));
-  --link:var(--accent); --deep:color-mix(in oklab,var(--accent) 26%,#000); color-scheme:dark;
 }
 
 /* Niveaux de titre. Ordinateur : chaque niveau = le précédent ÷ φ (deux crans de l’échelle).

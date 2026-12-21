@@ -127,8 +127,7 @@ p{margin:0}
 .hero .row{display:grid;grid-template-columns:minmax(0,1.618fr) minmax(0,1fr);gap:var(--s5);align-items:end}
 .hero .portrait{display:block;width:100%;max-width:26rem;height:auto;justify-self:end;margin-bottom:calc(clamp(var(--s5),7vw,var(--s6)) * -1)}
 /* Mode sombre : une silhouette claire sous la gravure garde le portrait en positif */
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero .portrait{background:url(portrait-fond.png) center/100% 100% no-repeat}}
-:root[data-theme="dark"] .hero .portrait{background:url(portrait-fond.png) center/100% 100% no-repeat}
+@media (prefers-color-scheme:dark){.hero .portrait{background:url(portrait-fond.png) center/100% 100% no-repeat}}
 @media (max-width:52rem){.hero .row{grid-template-columns:1fr}.hero .portrait{max-width:min(100%,22rem);margin-top:var(--s3)}}
 
 .grid-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:var(--s5)}
