@@ -1,0 +1,45 @@
+/* Pages d'articles : mêmes jetons que le portfolio (couleur Pantone, nombre d'or) */
+:root{
+  --accent:#7FD0CC; --ink:color-mix(in oklab,var(--accent) 14%,#000); --accent-2:#D4FF3A; --accent-2:oklch(from var(--accent) .93 .22 calc(h - 60));
+  --display:"Familjen Grotesk",system-ui,sans-serif; --text:"Literata",Georgia,serif;
+  --r:1.272; --t0:1.125rem; --tm1:calc(var(--t0) / var(--r)); --t1:calc(var(--t0) * var(--r)); --t2:calc(var(--t1) * var(--r)); --t3:calc(var(--t2) * var(--r)); --t4:calc(var(--t3) * var(--r)); --t5:calc(var(--t4) * var(--r)); --t6:calc(var(--t5) * var(--r));
+  --s1:.382rem; --s2:.618rem; --s3:1rem; --s4:1.618rem; --s5:2.618rem; --s6:4.236rem; --s7:6.854rem; --lh:1.618;
+  --bg:color-mix(in oklab,var(--accent) 4%,#fff); --bg2:color-mix(in oklab,var(--accent) 22%,#fff);
+  --fg:var(--ink); --mute:color-mix(in oklab,var(--ink) 70%,var(--bg)); --line:color-mix(in oklab,var(--ink) 20%,var(--bg)); --link:color-mix(in oklab,var(--accent) 45%,#000);
+  --gutter:clamp(var(--s4),5vw,var(--s6));
+}
+@media (prefers-color-scheme:dark){:root{--bg:color-mix(in oklab,var(--accent) 8%,#000); --bg2:color-mix(in oklab,var(--accent) 16%,#000); --fg:#E8F4F3; --mute:color-mix(in oklab,var(--fg) 66%,var(--bg)); --line:color-mix(in oklab,var(--fg) 18%,var(--bg)); --link:var(--accent); color-scheme:dark}}
+/* Niveaux de titre : ordinateur = niveau précédent ÷ φ ; mobile = un cran de l'échelle par niveau */
+:root{--h1:var(--t4);--h2:var(--t3);--h3:var(--t2);--h4:var(--t1)}
+@media (min-width:52rem){:root{--h1:clamp(var(--t5),7vw,var(--t6));--h2:calc(var(--h1) / 1.618);--h3:calc(var(--h2) / 1.618);--h4:max(var(--t0),calc(var(--h3) / 1.618))}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 var(--t0)/var(--lh) var(--text);font-optical-sizing:auto}
+h1,h2,h3,h4{font-family:var(--display);font-weight:700;margin:0}
+a{color:var(--link);text-underline-offset:.2em}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+main:focus{outline:none}
+.skip{position:absolute;left:var(--s3);top:-6rem;z-index:10;background:var(--ink);color:#fff;padding:var(--s2) var(--s3);font:700 var(--tm1) var(--display)}
+.skip:focus{top:var(--s3)}
+.wrap{max-width:76rem;margin:0 auto;padding:0 var(--gutter)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);flex-wrap:wrap;padding:var(--s4) 0;border-bottom:2px solid var(--fg)}
+.top b{font:700 var(--t1) var(--display);letter-spacing:-.03em}
+.top a,.back{font:700 var(--tm1) var(--display);color:var(--fg)}
+article{max-width:42rem;margin:0 auto;padding:var(--s6) 0 var(--s7)}
+.meta{font:500 var(--tm1) var(--display);color:var(--mute);margin-bottom:var(--s3)}
+article h1{font-size:var(--h1);line-height:.98;letter-spacing:-.045em;margin-bottom:var(--s5)}
+article h2{font-size:var(--h2);line-height:1.05;letter-spacing:-.035em;margin:var(--s5) 0 var(--s3)}
+article h3{font-size:var(--h3);line-height:1.1;letter-spacing:-.03em;margin:var(--s5) 0 var(--s2)}
+article h4{font-size:var(--h4);line-height:1.2;margin:var(--s4) 0 var(--s2)}
+article p,article ul,article ol{margin:0 0 var(--s3)}
+article li{margin-bottom:var(--s1)}
+article blockquote{margin:var(--s4) 0;padding:var(--s2) 0 var(--s2) var(--s4);border-left:4px solid var(--accent-2);font:italic 400 var(--t1)/1.45 var(--text)}
+article blockquote p{margin:0}
+article img{display:block;max-width:100%;height:auto;margin:var(--s4) 0}
+article figure{margin:var(--s4) 0}
+article figure img{margin:0}
+article figcaption{font:500 var(--tm1) var(--display);color:var(--mute);margin-top:var(--s2)}
+.feature img{margin:0 0 var(--s5);border:1px solid var(--line)}
+.feature.logo img{max-width:12rem;border:0}
+.dl{display:inline-block;margin:0 0 var(--s3);font:700 var(--t0) var(--display);padding:var(--s2) var(--s4);background:var(--accent-2);color:#0E1A1D;text-decoration:none;border:2px solid var(--fg)}
+.dl:hover{background:transparent;color:var(--fg)}
+.back{display:inline-block;margin-top:var(--s5)}
