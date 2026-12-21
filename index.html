@@ -107,6 +107,16 @@ main:focus{outline:none}
 .dd .caps span:last-child{margin-right:0;margin-left:var(--s3)}
 /* Sur fond sombre : forme pleine en vert volt, hachures d'encre, traits clairs pour la moitié droite */
 .band.deep .dd{margin-bottom:var(--s6);--qd:var(--accent-2);--w:min(100%,38rem)}
+/* Bureau : le double diamant s'aligne sur les 4 colonnes des étapes. Chaque losange couvre 2 colonnes
+   (Découvrir + Définir, puis Développer + Livrer), les légendes commencent sous la 1re et la 3e colonne. */
+@media (min-width:68rem){
+  .band .grid-steps{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .band.deep .dd{--w:100%}
+  .dd .caps{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--s5)}
+  .dd .caps span,.dd .caps span:last-child{margin:0}
+  .dd .caps span:first-child{grid-column:1 / 3}
+  .dd .caps span:last-child{grid-column:3 / 5}
+}
 
 /* Chiffre clé : encadré sous la capture, même largeur, refermé par des croix aux angles du bas */
 .c-metric{background:var(--accent-2);color:#0E1A1D;padding:var(--s3) var(--s4);display:grid;gap:var(--s1)}
