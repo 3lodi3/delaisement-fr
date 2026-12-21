@@ -1,4 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -9,77 +8,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
 <style>
-/* ---------- 1. Tokens ----------
-   Couleur : tout découle de --accent, la couleur Pantone de l'année.
-   Pour changer d'année : modifier --accent ici et PANTONE dans le script.
-   Proportions : tout découle du nombre d'or φ = 1,618. */
-:root{
-  --accent:#7FD0CC;                                              /* Pantone 14-4812 Aqua Splash (valeur approchée) */
-  --ink:color-mix(in oklab,var(--accent) 14%,#000);
-  /* Second accent : vert volt, teinte décalée de 60° par rapport à l'accent, très clair et très saturé.
-     Il se lit toujours avec de l'encre foncée dessus. La première ligne sert de repli
-     pour les navigateurs sans couleurs relatives. */
-  --accent-2:#D4FF3A;
-  --accent-2:oklch(from var(--accent) .93 .22 calc(h - 60));
-  --display:"Familjen Grotesk",system-ui,sans-serif;             /* titres : sans serif */
-  --text:"Literata",Georgia,serif;                               /* textes : serif */
-
-  /* Échelle typographique : raison √φ = 1,272 (deux crans = φ) */
-  --r:1.272;
-  --t0:1.125rem;
-  --tm1:calc(var(--t0) / var(--r));
-  --t1:calc(var(--t0) * var(--r));
-  --t2:calc(var(--t1) * var(--r));
-  --t3:calc(var(--t2) * var(--r));
-  --t4:calc(var(--t3) * var(--r));
-  --t5:calc(var(--t4) * var(--r));
-  --t6:calc(var(--t5) * var(--r));
-  --t7:calc(var(--t6) * var(--r));
-  --t8:calc(var(--t7) * var(--r));
-  /* Échelle d'espacement : puissances de φ */
-  --s1:.382rem; --s2:.618rem; --s3:1rem; --s4:1.618rem; --s5:2.618rem; --s6:4.236rem; --s7:6.854rem;
-  --lh:1.618;
-
-  --bg:color-mix(in oklab,var(--accent) 4%,#fff);
-  --bg2:color-mix(in oklab,var(--accent) 22%,#fff);
-  --fg:var(--ink);
-  --mute:color-mix(in oklab,var(--ink) 70%,var(--bg));
-  --line:color-mix(in oklab,var(--ink) 20%,var(--bg));
-  --link:color-mix(in oklab,var(--accent) 45%,#000);
-  --deep:color-mix(in oklab,var(--accent) 32%,#000); --on-deep:#EAF6F5; --mute-deep:color-mix(in oklab,var(--on-deep) 68%,var(--deep));
-  --gutter:clamp(var(--s4),5vw,var(--s6));
-  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:color-mix(in oklab,var(--accent) 8%,#000); --bg2:color-mix(in oklab,var(--accent) 16%,#000);
-    --fg:#E8F4F3; --mute:color-mix(in oklab,var(--fg) 66%,var(--bg)); --line:color-mix(in oklab,var(--fg) 18%,var(--bg));
-    --link:var(--accent); --deep:color-mix(in oklab,var(--accent) 26%,#000); color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:color-mix(in oklab,var(--accent) 8%,#000); --bg2:color-mix(in oklab,var(--accent) 16%,#000);
-  --fg:#E8F4F3; --mute:color-mix(in oklab,var(--fg) 66%,var(--bg)); --line:color-mix(in oklab,var(--fg) 18%,var(--bg));
-  --link:var(--accent); --deep:color-mix(in oklab,var(--accent) 26%,#000); color-scheme:dark;
-}
-
-/* Niveaux de titre. Ordinateur : chaque niveau = le précédent ÷ φ (deux crans de l’échelle).
-   Mobile : un cran de l’échelle par niveau, pour garder des titres lisibles. */
-:root{--h1:var(--t4);--h2:var(--t3);--h3:var(--t2);--h4:var(--t1)}
-@media (min-width:52rem){:root{--h1:clamp(var(--t5),8.2vw,var(--t7));--h2:calc(var(--h1) / 1.618);--h3:calc(var(--h2) / 1.618);--h4:max(var(--t1),calc(var(--h3) / 1.618))}}
-
-/* ---------- 2. Base ---------- */
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:400 var(--t0)/var(--lh) var(--text);font-optical-sizing:auto}
-h1,h2,h3{font-family:var(--display);font-weight:700;margin:0}
-p{margin:0}
+/* Propre à l'accueil */
 a{color:inherit}
-a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
-main:focus{outline:none}
-.skip{position:absolute;left:var(--s3);top:-6rem;z-index:10;background:var(--ink);color:#fff;padding:var(--s2) var(--s3);font:700 var(--tm1) var(--display)}
-.skip:focus{top:var(--s3)}
-.wrap{max-width:76rem;margin:0 auto;padding:0 var(--gutter)}
+p{margin:0}
+@media (min-width:52rem){:root{--h1:clamp(var(--t5),8.2vw,var(--t7))}}
+.band.flush{padding-top:0;padding-bottom:0}
 
 /* Bandes pleine largeur : fonds unis, la texture reste dans les illustrations */
 .band{padding:clamp(var(--s6),9vw,var(--s7)) 0;color:var(--fg)}
@@ -87,14 +22,9 @@ main:focus{outline:none}
 .band.soft{background:var(--bg2)}
 .band.accent{background:var(--accent);color:var(--ink);--fg:var(--ink);--mute:color-mix(in oklab,var(--ink) 72%,var(--accent));--line:color-mix(in oklab,var(--ink) 30%,var(--accent))}
 .band.deep{background:var(--deep);color:var(--on-deep);--fg:var(--on-deep);--mute:var(--mute-deep);--line:color-mix(in oklab,var(--on-deep) 24%,var(--deep))}
-.band h2{font-size:var(--h2);line-height:.95;letter-spacing:-.04em;max-width:12em;margin-bottom:clamp(var(--s5),5vw,var(--s6))}
+.band h2{line-height:.95;max-width:12em;margin-bottom:clamp(var(--s5),5vw,var(--s6))}
 
 /* ---------- 3. Composants ---------- */
-/* Bouton */
-.c-btn{display:inline-block;font:700 var(--t0) var(--display);padding:var(--s2) var(--s4);border-radius:0;background:var(--accent-2);color:#0E1A1D;text-decoration:none;border:2px solid var(--fg)}
-.c-btn:hover{background:transparent;color:var(--fg)}
-.c-btn.ghost{background:transparent;color:var(--fg)}
-.c-btn.ghost:hover{background:var(--fg);color:var(--bg)}
 
 /* Losange gravé (composant Diamond) et double diamant (composant DoubleDiamond).
    Moitié gauche : forme pleine, gravée en encre. Moitié droite : traits seuls.
@@ -104,7 +34,7 @@ main:focus{outline:none}
 .dd{width:var(--w,100%);margin:0}
 .dd .shapes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .dd .caps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:var(--s3)}
-.dd .caps span{font:700 var(--t1) var(--display);letter-spacing:-.02em;border-top:2px solid currentColor;padding-top:var(--s2);margin-right:var(--s3)}
+.dd .caps span{font:var(--f-sub);letter-spacing:-.02em;border-top:2px solid currentColor;padding-top:var(--s2);margin-right:var(--s3)}
 .dd .caps span:last-child{margin-right:0;margin-left:var(--s3)}
 /* Sur fond sombre : forme pleine en vert volt, hachures d'encre, traits clairs pour la moitié droite */
 .band.deep .dd{margin-bottom:var(--s6);--qd:var(--accent-2);--w:min(100%,38rem)}
@@ -133,59 +63,53 @@ main:focus{outline:none}
 .c-figure.has-metric{margin-bottom:var(--s5)}
 .c-figure.has-metric .c-metric{position:relative;border:1px solid var(--line);border-top:0}
 .c-shot:not(.has-img){border:1px solid var(--line)}
-.c-metric::before,.c-metric::after{content:"+";position:absolute;bottom:calc(var(--s3) * -1);font:500 var(--t1)/1 var(--display);color:var(--fg)}
-.c-metric::before{left:calc(var(--s2) * -1)}
-.c-metric::after{right:calc(var(--s2) * -1)}
-.c-shot{aspect-ratio:1.618/1;background:var(--bg2);display:grid;place-items:center;text-align:center;padding:var(--s3);color:var(--mute);font:500 var(--tm1) var(--display)}
-.c-figure::before,.c-figure::after{content:"+";position:absolute;font:500 var(--t1)/1 var(--display);color:var(--fg)}
-.c-figure::before{left:calc(var(--s2) * -1);top:calc(var(--s3) * -1)}
-.c-figure::after{right:calc(var(--s2) * -1);top:calc(var(--s3) * -1)}
+.c-shot{aspect-ratio:1.618/1;background:var(--bg2);display:grid;place-items:center;text-align:center;padding:var(--s3);color:var(--mute);font:var(--f-label)}
+.c-figure::before,.c-figure::after,.c-metric::before,.c-metric::after{content:"+";position:absolute;font:var(--f-mark);line-height:1;color:var(--fg)}
+.c-figure::before,.c-figure::after{top:calc(var(--s3) * -1)}
+.c-metric::before,.c-metric::after{bottom:calc(var(--s3) * -1)}
+.c-figure::before,.c-metric::before{left:calc(var(--s2) * -1)}
+.c-figure::after,.c-metric::after{right:calc(var(--s2) * -1)}
 
 .c-shot.has-img{display:block;aspect-ratio:auto;padding:0;background:none}
 .c-shot img{display:block;width:100%;height:auto;border:1px solid var(--line)}
-/* Intitulé de poste : même cadre en pointillés que le bloc « à compléter », en plus grand, pour ne pas ressembler à un bouton */
-.c-role{align-self:start;font:500 var(--t1)/1.2 var(--display);padding:var(--s2) var(--s3);border:1.5px dashed var(--link);color:var(--fg)}
-.c-date{font:500 var(--tm1) var(--display);color:var(--mute)}
-
-.c-todo{font:500 var(--tm1)/1.4 var(--display);padding:var(--s2) var(--s3);border:1.5px dashed var(--link);color:var(--fg)}
+/* Étiquette en pointillés : intitulé de poste (plus grand, pour ne pas ressembler à un bouton) et bloc « à compléter » */
+.c-role,.c-todo{padding:var(--s2) var(--s3);border:1.5px dashed var(--link);color:var(--fg)}
+.c-role{align-self:start;font:var(--f-mark);line-height:1.2}
+.c-todo{font:var(--f-label);line-height:1.4}
 .c-todo b{color:var(--link)}
+.c-date{font:var(--f-label);color:var(--mute)}
 
 /* Projet : deux colonnes en proportion φ, alternées */
 .c-project{display:grid;grid-template-columns:minmax(0,1.618fr) minmax(0,1fr);gap:clamp(var(--s4),5vw,var(--s6));padding:var(--s5) 0 var(--s6);border-top:2px solid var(--fg);align-items:start}
 .c-project.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.618fr)}
 .c-project.rev .c-figure{order:2}
 .c-project .body{display:flex;flex-direction:column;gap:var(--s3)}
-.c-project h3{font-size:var(--h3);line-height:.98;letter-spacing:-.04em}
 .c-project p{color:var(--mute);max-width:34rem}
 @media (max-width:52rem){.c-project,.c-project.rev{grid-template-columns:1fr}.c-project.rev .c-figure{order:0}}
 
 /* Étape de démarche */
 .c-step{display:grid;gap:var(--s2);align-content:start;color:var(--on-deep);border-top:4px solid var(--accent);padding-top:var(--s3)}
-.c-step h3{font:700 var(--h3)/1 var(--display);letter-spacing:-.03em}
 .c-step p{color:var(--mute);font-size:var(--tm1)}
 
 /* Ligne de frise ou de références */
 .c-rows{margin:0}
 .c-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.618fr);gap:var(--s4);padding:var(--s3) 0;border-top:1px solid var(--line);align-items:baseline}
-.c-row dt{font:700 var(--t2)/1 var(--display);letter-spacing:-.04em}
+.c-row dt{font:var(--f-title);line-height:1;letter-spacing:-.04em}
 .c-row dd{margin:0}
-.c-row dd a{font:700 var(--t1) var(--display);text-underline-offset:.22em}
+.c-row dd a{font:var(--f-sub);text-underline-offset:.22em}
 .c-row dd span{display:block;color:var(--mute)}
 @media (max-width:40rem){.c-row{grid-template-columns:1fr;gap:var(--s1)}}
 
 /* Certification */
 .c-cert{background:var(--bg);color:var(--fg);padding:var(--s4);display:grid;gap:var(--s3);align-content:start;--qd:var(--accent)}
 .c-cert .dm{--w:var(--s6);--qd:var(--accent);--qs:var(--accent)}
-.c-cert h3{font-size:var(--h3);line-height:1;letter-spacing:-.04em}
 .c-cert .issuer{color:var(--mute)}
-.c-link{font:700 var(--t0) var(--display);color:var(--link);text-underline-offset:.22em}
+.c-link{font:var(--f-ui);color:var(--link);text-underline-offset:.22em}
 .grid-certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:var(--s4)}
 
 /* ---------- 4. Mise en page ---------- */
-.top{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);flex-wrap:wrap;padding:var(--s4) 0;border-bottom:2px solid var(--fg)}
-.top b{font:700 var(--t1) var(--display);letter-spacing:-.03em}
 .top nav{display:flex;gap:var(--s4);flex-wrap:wrap}
-.top nav a{font:500 var(--tm1) var(--display);text-decoration:none}
+.top nav a{font:var(--f-label);text-decoration:none}
 .top nav a:hover{text-decoration:underline;text-underline-offset:.3em}
 /* Page unique : sur mobile le menu est masqué, la page se lit de haut en bas (le lien d'évitement reste disponible) */
 @media (max-width:52rem){.top nav{display:none}}
@@ -196,7 +120,7 @@ main:focus{outline:none}
   background-image:linear-gradient(to right,var(--line) 1px,transparent 1px),linear-gradient(to left,var(--line) 1px,transparent 1px);
   background-size:calc(100% / 12) 100%,100% 100%;opacity:.35}
 .hero>*{position:relative}
-.hero h1{font-size:var(--h1);line-height:.9;letter-spacing:-.055em}
+.hero h1{line-height:.9;letter-spacing:-.055em}
 .hero h1 span{display:block}
 .hero .lead{max-width:33rem;font-size:var(--t1);line-height:1.5;margin-top:var(--s5)}
 .hero .cta{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s4)}
@@ -210,7 +134,7 @@ main:focus{outline:none}
 .grid-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:var(--s5)}
 .band .intro{max-width:38rem;margin-bottom:var(--s5);color:var(--mute);font-size:var(--t1);line-height:1.5}
 .end{display:grid;grid-template-columns:minmax(0,1.618fr) minmax(0,1fr);gap:var(--s5);align-items:end}
-.end h2{margin:0;font-size:var(--h2)}
+.end h2{margin:0}
 .end .actions{display:grid;gap:var(--s4);justify-items:start}
 .end .dd{--w:12rem;--qd:var(--bg)}
 @media (max-width:52rem){.end{grid-template-columns:1fr}}
@@ -227,7 +151,8 @@ const MAIL = ["elodie", "delaisement.fr"].join("@");
 const PANTONE = { year: 2027, code: "PANTONE 14-4812", name: "Aqua Splash" };
 
 /* ---------- Composants (fonctions qui renvoient du HTML) ---------- */
-const Band    = (kind, id, inner) => `<section class="band ${kind}"${id ? ` id="${id}"` : ""}><div class="wrap">${inner}</div></section>`;
+const Band    = (kind, id, title, inner, layout = "") => `<section class="band ${kind}" id="${id}"><div class="wrap${layout ? " " + layout : ""}"><h2>${title}</h2>${inner}</div></section>`;
+const Flush   = inner => `<div class="band paper flush"><div class="wrap">${inner}</div></div>`;
 const Button  = (label, href, ghost) => `<a class="c-btn${ghost ? " ghost" : ""}" href="${href}">${label}</a>`;
 const Metric  = (value, label) => `<div class="c-metric"><b>${value}</b><span>${label}</span></div>`;
 const Figure  = (caption, metric, img) => `<div class="c-figure${metric ? " has-metric" : ""}">${img ? `<div class="c-shot has-img"><img src="${img}" alt="${caption}" loading="lazy"></div>` : `<div class="c-shot" role="img" aria-label="Emplacement de capture d’écran">${caption}</div>`}${metric ? Metric(metric[0], metric[1]) : ""}</div>`;
@@ -269,16 +194,13 @@ const engravedDiamond = (x0, H, step, id) => [0, 1].map(i => {
 }).join("");
 
 /* Un losange seul (certifications, puces) */
-const Diamond = (o = {}) => {
-  const H = DD_H, id = ++engraveCount;
-  return `<span class="dm" aria-hidden="true"><svg viewBox="0 0 200 ${H}" focusable="false">${engravedDiamond(0, H, o.step || 5, id)}</svg></span>`;
-};
+const DiamondSvg = step => `<svg viewBox="0 0 200 ${DD_H}" aria-hidden="true" focusable="false">${engravedDiamond(0, DD_H, step, ++engraveCount)}</svg>`;
+const Diamond = (o = {}) => `<span class="dm">${DiamondSvg(o.step || 5)}</span>`;
 
 /* Deux losanges côte à côte : le double diamant, avec légendes facultatives */
 const DoubleDiamond = (caps, o = {}) => {
-  const H = DD_H, step = o.step || 4;
-  const shape = () => `<svg viewBox="0 0 200 ${H}" aria-hidden="true" focusable="false">${engravedDiamond(0, H, step, ++engraveCount)}</svg>`;
-  return `<figure class="dd" role="img" aria-label="Double diamant : deux losanges côte à côte, le premier pour trouver le bon problème, le second pour développer la bonne solution"><div class="shapes">${shape()}${shape()}</div>${caps ? `<div class="caps"><span>${caps[0]}</span><span>${caps[1]}</span></div>` : ""}</figure>`;
+  const step = o.step || 4;
+  return `<figure class="dd" role="img" aria-label="Double diamant : deux losanges côte à côte, le premier pour trouver le bon problème, le second pour développer la bonne solution"><div class="shapes">${DiamondSvg(step)}${DiamondSvg(step)}</div>${caps ? `<div class="caps"><span>${caps[0]}</span><span>${caps[1]}</span></div>` : ""}</figure>`;
 };
 
 /* ---------- Contenu ---------- */
@@ -339,14 +261,10 @@ const NAV = [["demarche", "Démarche"], ["projets", "Projets"], ["references", "
 /* ---------- Page ---------- */
 document.getElementById("app").innerHTML = `
 <a class="skip" href="#main">Aller au contenu</a>
-<div class="band paper" style="padding-top:0;padding-bottom:0">
-  <div class="wrap">
-    <header class="top"><b>Elodie Delaisement</b><nav aria-label="Navigation principale">${NAV.map(([id, l]) => `<a href="#${id}">${l}</a>`).join("")}</nav></header>
-  </div>
-</div>
+${Flush(`
+    <header class="top"><b>Elodie Delaisement</b><nav aria-label="Navigation principale">${NAV.map(([id, l]) => `<a href="#${id}">${l}</a>`).join("")}</nav></header>`)}
 <main id="main" tabindex="-1">
-<div class="band paper" style="padding-top:0;padding-bottom:0">
-  <div class="wrap">
+${Flush(`
     <div class="hero">
       <div>
         <h1><span>Concevoir pour les humains.</span> <span>Construire avec l’IA.</span></h1>
@@ -358,19 +276,15 @@ document.getElementById("app").innerHTML = `
         <img class="portrait" src="portrait.png" width="640" height="637" alt="Portrait d’Elodie Delaisement, en gravure">
         </div>
       </div>
-    </div>
-  </div>
-</div>
-${Band("deep", "demarche", `<h2>Comprendre avant de construire</h2>${DoubleDiamond(["Trouver le bon problème", "Développer la bonne solution"], {})}<div class="grid-steps">${STEPS.map(Step).join("")}</div>`)}
-${Band("paper", "projets", `<h2>Projets récents</h2>${PROJECTS.map(Project).join("")}`)}
-${Band("soft", "references", `<h2>Avant, l’UX en équipe produit</h2>${Rows(REFS)}`)}
-${Band("paper", "parcours", `<h2>Depuis 2008</h2><p class="intro">J’ai commencé comme webdesigner et intégratrice, puis j’ai pris de plus en plus de responsabilité sur le produit : UX, design lead, product owner, service designer. J’enseigne aussi le Design Sprint, le product ownership et l’UX.</p>${Rows(PATH)}`)}
-${Band("soft", "certifications", `<h2>Certifications</h2><div class="grid-certs">${CERTS.map(Cert).join("")}</div>`)}
-${Band("paper", "articles", `<h2>Articles et conférences</h2>${Rows(ARTICLES)}`)}
-${Band("accent", "contact", `<div class="end"><h2>Parlons de votre produit</h2><div class="actions">${Button("Par mail", "mailto:" + MAIL)}${Button("Sur LinkedIn", "http://www.linkedin.com/in/delaisement", true)}</div></div>`)}
+    </div>`)}
+${Band("deep", "demarche", "Comprendre avant de construire", `${DoubleDiamond(["Trouver le bon problème", "Développer la bonne solution"], {})}<div class="grid-steps">${STEPS.map(Step).join("")}</div>`)}
+${Band("paper", "projets", "Projets récents", PROJECTS.map(Project).join(""))}
+${Band("soft", "references", "Avant, l’UX en équipe produit", Rows(REFS))}
+${Band("paper", "parcours", "Depuis 2008", `<p class="intro">J’ai commencé comme webdesigner et intégratrice, puis j’ai pris de plus en plus de responsabilité sur le produit : UX, design lead, product owner, service designer. J’enseigne aussi le Design Sprint, le product ownership et l’UX.</p>${Rows(PATH)}`)}
+${Band("soft", "certifications", "Certifications", `<div class="grid-certs">${CERTS.map(Cert).join("")}</div>`)}
+${Band("paper", "articles", "Articles et conférences", Rows(ARTICLES))}
+${Band("accent", "contact", "Parlons de votre produit", `<div class="actions">${Button("Par mail", "mailto:" + MAIL)}${Button("Sur LinkedIn", "http://www.linkedin.com/in/delaisement", true)}</div>`, "end")}
 </main>`;
 </script>
 </body>
 </html>
-
-</body></html>

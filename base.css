@@ -1,0 +1,96 @@
+/* Fondations communes à l'accueil et aux pages d'articles : jetons, échelle typographique, styles de texte, base, en-tête.
+   Tout le reste (composants de l'accueil, mise en page des articles) reste dans leur propre feuille. */
+/* ---------- 1. Tokens ----------
+   Couleur : tout découle de --accent, la couleur Pantone de l'année.
+   Pour changer d'année : modifier --accent ici et PANTONE dans le script.
+   Proportions : tout découle du nombre d'or φ = 1,618. */
+:root{
+  --accent:#7FD0CC;                                              /* Pantone 14-4812 Aqua Splash (valeur approchée) */
+  --ink:color-mix(in oklab,var(--accent) 14%,#000);
+  /* Second accent : vert volt, teinte décalée de 60° par rapport à l'accent, très clair et très saturé.
+     Il se lit toujours avec de l'encre foncée dessus. La première ligne sert de repli
+     pour les navigateurs sans couleurs relatives. */
+  --accent-2:#D4FF3A;
+  --accent-2:oklch(from var(--accent) .93 .22 calc(h - 60));
+  --display:"Familjen Grotesk",system-ui,sans-serif;             /* titres : sans serif */
+  --text:"Literata",Georgia,serif;                               /* textes : serif */
+
+  /* Échelle typographique : raison √φ = 1,272 (deux crans = φ) */
+  --r:1.272;
+  --t0:1.125rem;
+  --tm1:calc(var(--t0) / var(--r));
+  --t1:calc(var(--t0) * var(--r));
+  --t2:calc(var(--t1) * var(--r));
+  --t3:calc(var(--t2) * var(--r));
+  --t4:calc(var(--t3) * var(--r));
+  --t5:calc(var(--t4) * var(--r));
+  --t6:calc(var(--t5) * var(--r));
+  --t7:calc(var(--t6) * var(--r));
+  --t8:calc(var(--t7) * var(--r));
+  /* Échelle d'espacement : puissances de φ */
+  --s1:.382rem; --s2:.618rem; --s3:1rem; --s4:1.618rem; --s5:2.618rem; --s6:4.236rem; --s7:6.854rem;
+  --lh:1.618;
+
+  /* Styles de texte (police, graisse, taille) : on les applique avec font:var(--f-…).
+     Titres de section et de carte : voir « Niveaux de titre » plus bas. */
+  --f-label:500 var(--tm1) var(--display);    /* repères : navigation, dates, légendes, emplacements de capture */
+  --f-label-b:700 var(--tm1) var(--display);  /* repères en gras : lien d'évitement, retour */
+  --f-ui:700 var(--t0) var(--display);        /* boutons et liens d'action */
+  --f-sub:700 var(--t1) var(--display);       /* sous-titres courts : nom du site, légendes, liens de ligne */
+  --f-mark:500 var(--t1) var(--display);      /* intitulés de poste, croix de repérage */
+  --f-title:700 var(--t2) var(--display);     /* grandes dates */
+
+  --bg:color-mix(in oklab,var(--accent) 4%,#fff);
+  --bg2:color-mix(in oklab,var(--accent) 22%,#fff);
+  --fg:var(--ink);
+  --mute:color-mix(in oklab,var(--ink) 70%,var(--bg));
+  --line:color-mix(in oklab,var(--ink) 20%,var(--bg));
+  --link:color-mix(in oklab,var(--accent) 45%,#000);
+  --deep:color-mix(in oklab,var(--accent) 32%,#000); --on-deep:#EAF6F5; --mute-deep:color-mix(in oklab,var(--on-deep) 68%,var(--deep));
+  --gutter:clamp(var(--s4),5vw,var(--s6));
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:color-mix(in oklab,var(--accent) 8%,#000); --bg2:color-mix(in oklab,var(--accent) 16%,#000);
+    --fg:#E8F4F3; --mute:color-mix(in oklab,var(--fg) 66%,var(--bg)); --line:color-mix(in oklab,var(--fg) 18%,var(--bg));
+    --link:var(--accent); --deep:color-mix(in oklab,var(--accent) 26%,#000); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:color-mix(in oklab,var(--accent) 8%,#000); --bg2:color-mix(in oklab,var(--accent) 16%,#000);
+  --fg:#E8F4F3; --mute:color-mix(in oklab,var(--fg) 66%,var(--bg)); --line:color-mix(in oklab,var(--fg) 18%,var(--bg));
+  --link:var(--accent); --deep:color-mix(in oklab,var(--accent) 26%,#000); color-scheme:dark;
+}
+
+/* Niveaux de titre. Ordinateur : chaque niveau = le précédent ÷ φ (deux crans de l’échelle).
+   Mobile : un cran de l’échelle par niveau, pour garder des titres lisibles. */
+:root{--h1:var(--t4);--h2:var(--t3);--h3:var(--t2);--h4:var(--t1)}
+@media (min-width:52rem){:root{--h1:clamp(var(--t5),7vw,var(--t6));--h2:calc(var(--h1) / 1.618);--h3:calc(var(--h2) / 1.618);--h4:max(var(--t0),calc(var(--h3) / 1.618))}}
+
+/* ---------- 2. Base ---------- */
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+img{max-width:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 var(--t0)/var(--lh) var(--text);font-optical-sizing:auto}
+/* Titres : une seule règle pour la police, le serrage et l'interligne ; la taille vient des niveaux --h1 à --h4 */
+h1,h2,h3,h4{font-family:var(--display);font-weight:700;margin:0;line-height:1;letter-spacing:-.04em}
+h1{font-size:var(--h1)}
+h2{font-size:var(--h2)}
+h3{font-size:var(--h3)}
+h4{font-size:var(--h4)}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+main:focus{outline:none}
+.skip{position:absolute;left:var(--s3);top:-6rem;z-index:10;background:var(--ink);color:#fff;padding:var(--s2) var(--s3);font:var(--f-label-b)}
+.skip:focus{top:var(--s3)}
+.wrap{max-width:76rem;margin:0 auto;padding:0 var(--gutter)}
+
+/* En-tête : nom à gauche, navigation ou lien de retour à droite */
+.top{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);flex-wrap:wrap;padding:var(--s4) 0;border-bottom:2px solid var(--fg)}
+.top b{font:var(--f-sub);letter-spacing:-.03em}
+
+/* Bouton (accueil et pages d'articles) */
+.c-btn{display:inline-block;font:var(--f-ui);padding:var(--s2) var(--s4);border-radius:0;background:var(--accent-2);color:#0E1A1D;text-decoration:none;border:2px solid var(--fg)}
+.c-btn:hover{background:transparent;color:var(--fg)}
+.c-btn.ghost{background:transparent;color:var(--fg)}
+.c-btn.ghost:hover{background:var(--fg);color:var(--bg)}
