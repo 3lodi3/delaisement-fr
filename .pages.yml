@@ -1,0 +1,59 @@
+# Réglages de Pages CMS (app.pagescms.org)
+media:
+  input: articles/media
+  output: /articles/media
+
+content:
+  - name: articles
+    label: Articles et conférences
+    type: collection
+    path: content/articles
+    format: yaml-frontmatter
+    view:
+      fields: [title, date, kind, draft]
+    fields:
+      - name: title
+        label: Titre
+        type: string
+        required: true
+      - name: date
+        label: Date de publication
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: kind
+        label: Type
+        type: select
+        required: true
+        options:
+          values: [Article, Conférence]
+      - name: lang
+        label: Langue du texte
+        type: select
+        default: fr
+        options:
+          values:
+            - { value: fr, label: Français }
+            - { value: en, label: English }
+      - name: summary
+        label: Résumé pour la page d’accueil
+        description: Une ou deux phrases, affichées dans la liste des articles de l’accueil.
+        type: text
+        required: true
+      - name: cover
+        label: Image de couverture (facultative)
+        type: image
+      - name: cover_alt
+        label: Texte alternatif de l’image de couverture
+        description: Obligatoire si tu mets une image de couverture. Décris ce qu’on voit, pour les personnes qui ne voient pas l’image.
+        type: string
+      - name: draft
+        label: Brouillon
+        description: Coché, l’article n’est pas publié. Décoche pour le mettre en ligne.
+        type: boolean
+        default: true
+      - name: body
+        label: Texte de l’article
+        description: Pour une image, ajoute-la avec le bouton image et renseigne toujours son texte alternatif (sinon la publication est refusée).
+        type: rich-text
