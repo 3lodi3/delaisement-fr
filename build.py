@@ -9,6 +9,7 @@ Si un article est incomplet (texte alternatif d’image manquant, date illisible
 le script s’arrête avec un message clair : le site déjà en ligne reste inchangé.
 """
 import datetime
+import json
 import html
 import re
 import shutil
@@ -40,7 +41,7 @@ MOIS_LU = {"janv.": 1, "fév.": 2, "févr.": 2, "mars": 3, "avr.": 4, "mai": 5, 
 
 # Ne pas copier dans le site publié
 EXCLUDE = {".git", ".github", ".gitignore", "_site", "content", "build.py",
-           ".pages.yml", "README.md", "requirements.txt"}
+           ".pages.yml", "README.md", "requirements.txt", "prerender.js", "__pycache__"}
 
 
 class ArticleError(Exception):
@@ -173,6 +174,29 @@ def optimise_images(page, slug):
     return re.sub(r'(<img[^>]*?)src="([^"]*)"([^>]*?)>', tag, page)
 
 
+def seo_head(title, desc, path, date_iso, lang):
+    """Balises de référencement d’une page d’article : description, adresse canonique,
+    aperçu de partage (Open Graph) et données structurées (schema.org Article)."""
+    url = f"{SITE}/{path}"
+    full = f"{title} – Elodie Delaisement"
+    d = html.escape(desc, quote=True)
+    ld = {"@context": "https://schema.org", "@type": "Article", "headline": title, "description": desc,
+          "datePublished": date_iso, "inLanguage": lang, "mainEntityOfPage": url,
+          "image": f"{SITE}/og-image.jpg",
+          "author": {"@type": "Person", "name": "Elodie Delaisement", "url": f"{SITE}/"}}
+    ld_json = json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
+    return (f'<meta name="description" content="{d}">\n'
+            f'<link rel="canonical" href="{url}">\n'
+            f'<meta property="og:type" content="article"><meta property="og:locale" content="{"fr_FR" if lang == "fr" else "en_US"}">'
+            f'<meta property="og:site_name" content="Elodie Delaisement">\n'
+            f'<meta property="og:title" content="{html.escape(full, quote=True)}"><meta property="og:description" content="{d}">\n'
+            f'<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/og-image.jpg">'
+            f'<meta name="twitter:card" content="summary_large_image">\n'
+            f'<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon-48.png" sizes="48x48" type="image/png">'
+            f'<link rel="apple-touch-icon" href="../apple-touch-icon.png">\n'
+            f'<script type="application/ld+json">{ld_json}</script>\n')
+
+
 def build_page(slug, meta, body):
     where = slug
     title = str(meta.get("title") or "").strip()
@@ -200,9 +224,7 @@ def build_page(slug, meta, body):
     page = f'''<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{t} – Elodie Delaisement</title>
-<meta name="description" content="{html.escape(summary, quote=True)}">
-<link rel="canonical" href="{SITE}/articles/{slug}.html">
-<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="article.css"></head>
+{seo_head(title, summary, f"articles/{slug}.html", d.isoformat(), lang)}<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="article.css"></head>
 <body><a class="skip" href="#main">Aller au contenu</a>
 <div class="wrap"><header class="top"><b>Elodie Delaisement</b><a href="../index.html#articles">Retour au portfolio</a></header>
 <main id="main" tabindex="-1"><article{foreign}>
@@ -247,6 +269,14 @@ def inject_in_index(index_html, new_entries):
     return index_html[:start] + rebuilt + index_html[end:]
 
 
+def ecrire_plan_du_site():
+    """sitemap.xml : l’accueil et chaque page d’article (les anciennes adresses redirigées n’y figurent pas)."""
+    urls = [f"{SITE}/"] + [f"{SITE}/articles/{p.name}" for p in sorted((OUT / "articles").glob("*.html"))]
+    xml = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+           + "".join(f"  <url><loc>{html.escape(u)}</loc></url>\n" for u in urls) + "</urlset>\n")
+    (OUT / "sitemap.xml").write_text(xml, encoding="utf-8")
+
+
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -286,6 +316,7 @@ def main():
     except ArticleError as e:
         print(f"\n{e}", file=sys.stderr)
         sys.exit(1)
+    ecrire_plan_du_site()
     print(f"{len(pages)} article(s) ajouté(s) → {OUT}")
 
 

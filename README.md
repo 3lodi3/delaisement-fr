@@ -20,3 +20,9 @@ Si le texte alternatif d’une image manque, la publication est refusée et le s
 - `.github/workflows/pages.yml` : lance `build.py` puis publie, à chaque enregistrement.
 - `.pages.yml` : réglages de l’interface Pages CMS.
 - `index.html`, `articles/*.html` : le portfolio et les articles déjà publiés, modifiés à la main.
+
+## Référencement
+
+- `build.py` ajoute à chaque article sa description, son adresse canonique, son aperçu de partage et ses données structurées, et fabrique `sitemap.xml`.
+- `prerender.js` écrit le contenu de l’accueil directement dans la page à la publication (aucun JavaScript nécessaire pour la lire).
+- `robots.txt`, `og-image.jpg` et les icônes sont à la racine.

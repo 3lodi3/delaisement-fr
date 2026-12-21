@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://delaisement.fr/sitemap.xml
