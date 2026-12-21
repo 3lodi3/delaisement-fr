@@ -102,6 +102,7 @@ main:focus{outline:none}
 .dm{display:block;width:var(--w,var(--s6));margin:0;flex:none}
 .dm svg,.dd svg{display:block;width:100%;height:auto;overflow:visible}
 .dd{width:var(--w,100%);margin:0}
+.dd .shapes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .dd .caps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:var(--s3)}
 .dd .caps span{font:700 var(--t1) var(--display);letter-spacing:-.02em;border-top:2px solid currentColor;padding-top:var(--s2);margin-right:var(--s3)}
 .dd .caps span:last-child{margin-right:0;margin-left:var(--s3)}
@@ -112,6 +113,10 @@ main:focus{outline:none}
 @media (min-width:68rem){
   .band .grid-steps{grid-template-columns:repeat(4,minmax(0,1fr))}
   .band.deep .dd{--w:100%}
+  .dd .shapes{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--s5)}
+  .dd .shapes svg{width:60%;justify-self:center}
+  .dd .shapes svg:first-child{grid-column:1 / 3}
+  .dd .shapes svg:last-child{grid-column:3 / 5}
   .dd .caps{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--s5)}
   .dd .caps span,.dd .caps span:last-child{margin:0}
   .dd .caps span:first-child{grid-column:1 / 3}
@@ -271,8 +276,9 @@ const Diamond = (o = {}) => {
 
 /* Deux losanges côte à côte : le double diamant, avec légendes facultatives */
 const DoubleDiamond = (caps, o = {}) => {
-  const H = DD_H, id = ++engraveCount, step = o.step || 4;
-  return `<figure class="dd" role="img" aria-label="Double diamant : deux losanges côte à côte, le premier pour trouver le bon problème, le second pour développer la bonne solution"><svg viewBox="0 0 400 ${H}" aria-hidden="true" focusable="false">${engravedDiamond(0, H, step, id)}${engravedDiamond(200, H, step, id)}</svg>${caps ? `<div class="caps"><span>${caps[0]}</span><span>${caps[1]}</span></div>` : ""}</figure>`;
+  const H = DD_H, step = o.step || 4;
+  const shape = () => `<svg viewBox="0 0 200 ${H}" aria-hidden="true" focusable="false">${engravedDiamond(0, H, step, ++engraveCount)}</svg>`;
+  return `<figure class="dd" role="img" aria-label="Double diamant : deux losanges côte à côte, le premier pour trouver le bon problème, le second pour développer la bonne solution"><div class="shapes">${shape()}${shape()}</div>${caps ? `<div class="caps"><span>${caps[0]}</span><span>${caps[1]}</span></div>` : ""}</figure>`;
 };
 
 /* ---------- Contenu ---------- */
