@@ -19,3 +19,8 @@ article figcaption{font:var(--f-label);color:var(--mute);margin-top:var(--s2)}
 .feature.logo img{max-width:12rem;border:0}
 article .c-btn{margin:0 0 var(--s3)}
 .back{display:inline-block;margin-top:var(--s5)}
+article dl{margin:0 0 var(--s4)}
+article dt{font:var(--f-sub);margin:var(--s4) 0 var(--s1)}
+article dd{margin:0 0 var(--s1)}
+article blockquote .src{font:var(--f-label);font-style:normal;color:var(--mute);margin-top:var(--s2)}
+article sub{line-height:0}
