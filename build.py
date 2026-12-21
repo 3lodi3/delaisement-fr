@@ -15,9 +15,15 @@ import shutil
 import sys
 import unicodedata
 from pathlib import Path
+from urllib.parse import unquote
 
 import markdown
 import yaml
+
+try:
+    from PIL import Image
+except ImportError:  # le site se publie quand même, mais sans optimiser les images
+    Image = None
 
 ROOT = Path(__file__).parent
 OUT = ROOT / "_site"
@@ -109,6 +115,64 @@ def render_body(body, where):
     return re.sub(r"<img[^>]*>", img, out)
 
 
+MAX_LARGEUR = 1600   # px : au-delà, l’image est réduite (le texte des articles fait environ 700 px de large)
+QUALITE_WEBP = 85
+
+
+_a_la_main = []
+
+
+def utilisees_a_la_main():
+    """Noms des images déjà utilisées par les articles écrits à la main (on ne les supprime pas)."""
+    if not _a_la_main:
+        noms = set()
+        for p in (ROOT / "articles").glob("*.html"):
+            noms.update(Path(unquote(x)).name for x in re.findall(r'src="media/([^"]+)"', p.read_text(encoding="utf-8")))
+        _a_la_main.append(noms)
+    return _a_la_main[0]
+
+
+def optimise_images(page, slug):
+    """Écoconception : chaque image JPG ou PNG d’un nouvel article est convertie en WebP et réduite à
+    1600 px de large au plus. Les dimensions sont ajoutées pour éviter que la page saute au chargement.
+    Les anciennes images (articles écrits à la main) ne sont pas touchées."""
+    if Image is None:
+        print("Attention : Pillow n’est pas installé, les images ne sont pas optimisées.", file=sys.stderr)
+        return page
+
+    def tag(m):
+        before, src, after = m.group(1), html.unescape(m.group(2)), m.group(3)
+        if not src.startswith("media/") or re.search(r"\.(svg|gif)$", src, re.I):
+            return m.group(0)
+        f = OUT / "articles" / unquote(src)
+        deja = f.with_name(slugify(f.stem) + ".webp")
+        if not f.exists() and deja.exists():  # même image déjà convertie pour un autre article
+            with Image.open(deja) as im:
+                w, h = im.size
+            return f'{before}src="{html.escape("media/" + deja.name, quote=True)}"{after} width="{w}" height="{h}">'
+        if not f.exists():
+            raise ArticleError(f"{slug} : l’image « {src} » est introuvable dans articles/media. "
+                               "Elle n’a peut-être pas été envoyée : réimporte-la dans l’article.")
+        with Image.open(f) as im:
+            im.load()
+            if im.width > MAX_LARGEUR:
+                im = im.resize((MAX_LARGEUR, round(im.height * MAX_LARGEUR / im.width)), Image.LANCZOS)
+            w, h = im.size
+            new = f.with_name(slugify(f.stem) + ".webp")
+            if f.suffix.lower() == ".webp" and new == f and w == im.width and f.stat().st_size < 400_000:
+                pass  # déjà léger
+            else:
+                im.convert("RGBA" if im.mode in ("RGBA", "LA", "P") else "RGB").save(
+                    new, "WEBP", quality=QUALITE_WEBP, alpha_quality=100, method=6)
+        if new != f and f.name not in utilisees_a_la_main():
+            f.unlink(missing_ok=True)
+        new_src = "media/" + new.name
+        print(f"image : {src} → {new_src} ({w}×{h}, {new.stat().st_size // 1024} Ko)")
+        return f'{before}src="{html.escape(new_src, quote=True)}"{after} width="{w}" height="{h}">'
+
+    return re.sub(r'(<img[^>]*?)src="([^"]*)"([^>]*?)>', tag, page)
+
+
 def build_page(slug, meta, body):
     where = slug
     title = str(meta.get("title") or "").strip()
@@ -126,7 +190,7 @@ def build_page(slug, meta, body):
     cover = meta.get("cover")
     if cover:
         alt = check_alt(meta.get("cover_alt"), str(cover), f"{slug} (image de couverture)")
-        feat = (f'<div class="feature"><img loading="lazy" src="{html.escape(media_src(str(cover)), quote=True)}" '
+        feat = (f'<div class="feature"><img src="{html.escape(media_src(str(cover)), quote=True)}" '
                 f'alt="{html.escape(alt, quote=True)}"></div>')
 
     content = render_body(body, where)
@@ -202,7 +266,7 @@ def main():
                 raise ArticleError(f"{path.name} : une page « {slug} » existe déjà. Change le nom du fichier.")
             slugs.add(slug)
             page, entry, key = build_page(slug, meta, body)
-            pages[slug] = page
+            pages[slug] = optimise_images(page, slug)
             entries.append((key, entry))
             print(f"article : {slug}")
         except ArticleError as e:
