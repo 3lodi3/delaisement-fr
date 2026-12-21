@@ -138,8 +138,6 @@ def build_page(slug, meta, body):
 <title>{t} – Elodie Delaisement</title>
 <meta name="description" content="{html.escape(summary, quote=True)}">
 <link rel="canonical" href="{SITE}/articles/{slug}.html">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="article.css"></head>
 <body><a class="skip" href="#main">Aller au contenu</a>
 <div class="wrap"><header class="top"><b>Elodie Delaisement</b><a href="../index.html#articles">Retour au portfolio</a></header>

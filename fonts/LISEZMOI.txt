@@ -1,0 +1,2 @@
+Polices du site, sous-ensemble latin, issues de Google Fonts.
+Familjen Grotesk et Literata : licence SIL Open Font License 1.1 (https://openfontlicense.org), usage et hébergement libres.

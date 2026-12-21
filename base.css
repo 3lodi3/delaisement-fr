@@ -1,5 +1,11 @@
 /* Fondations communes à l'accueil et aux pages d'articles : jetons, échelle typographique, styles de texte, base, en-tête.
    Tout le reste (composants de l'accueil, mise en page des articles) reste dans leur propre feuille. */
+/* Polices hébergées sur le site (pas de serveur tiers) : sous-ensemble latin des polices Google Fonts, licence SIL OFL 1.1.
+   Familjen Grotesk (titres) et Literata (textes) sont des polices variables : un fichier couvre toutes les graisses. */
+@font-face{font-family:"Familjen Grotesk";font-style:normal;font-weight:500 700;font-display:swap;src:url(fonts/familjen-grotesk.woff2) format("woff2")}
+@font-face{font-family:"Literata";font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/literata.woff2) format("woff2")}
+@font-face{font-family:"Literata";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/literata-italic.woff2) format("woff2")}
+
 /* ---------- 1. Tokens ----------
    Couleur : tout découle de --accent, la couleur Pantone de l'année.
    Pour changer d'année : modifier --accent ici et PANTONE dans le script.
