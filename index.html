@@ -97,6 +97,7 @@ p{margin:0}
 .c-project{display:grid;grid-template-columns:minmax(0,1.618fr) minmax(0,1fr);gap:clamp(var(--s4),5vw,var(--s6));padding:var(--s5) 0 var(--s6);border-top:2px solid var(--fg);align-items:start}
 .c-project.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.618fr)}
 .c-project.rev .c-figure{order:2}
+.c-project .c-figure.no-shot{align-self:center}
 .c-project .body{display:flex;flex-direction:column;gap:var(--s3)}
 .c-project p{color:var(--mute);max-width:34rem}
 @media (max-width:52rem){.c-project,.c-project.rev{grid-template-columns:1fr}.c-project.rev .c-figure{order:0}}
@@ -169,7 +170,8 @@ const Band    = (kind, id, title, inner, layout = "") => `<section class="band $
 const Flush   = inner => `<div class="band paper flush"><div class="wrap">${inner}</div></div>`;
 const Button  = (label, href, ghost) => `<a class="c-btn${ghost ? " ghost" : ""}" href="${href}">${label}</a>`;
 const Metric  = (value, label) => `<div class="c-metric"><b>${value}</b><span>${label}</span></div>`;
-const Figure  = (caption, metric, img) => `<div class="c-figure${metric ? " has-metric" : ""}">${img ? `<div class="c-shot has-img"><img src="${img}" alt="${caption}" loading="lazy"></div>` : `<div class="c-shot" role="img" aria-label="Emplacement de capture d’écran">${caption}</div>`}${metric ? Metric(metric[0], metric[1]) : ""}</div>`;
+const Shot    = (caption, img) => img ? `<div class="c-shot has-img"><img src="${img}" alt="${caption}" loading="lazy"></div>` : caption ? `<div class="c-shot" role="img" aria-label="Emplacement de capture d’écran">${caption}</div>` : "";
+const Figure  = (caption, metric, img) => `<div class="c-figure${metric ? " has-metric" : ""}${caption || img ? "" : " no-shot"}">${Shot(caption, img)}${metric ? Metric(metric[0], metric[1]) : ""}</div>`;
 const Todo    = text => `<div class="c-todo"><b>À compléter.</b> ${text}</div>`;
 const Step    = s => `<div class="c-step"><h3>${s.title}</h3><p>${s.text}</p></div>`;
 const Row     = r => `<div class="c-row"><dt>${r.when}</dt><dd>${r.href ? `<a href="${r.href}">${r.title}</a>` : ""}<span>${r.text}</span></dd></div>`;
@@ -226,10 +228,9 @@ const STEPS = [
 ];
 
 const PROJECTS = [
-  { meta: "Depuis 2025", title: "Plateforme de l’inclusion", role: "Product designer senior",
+  { meta: "Depuis 2023", title: "Plateforme de l’inclusion", role: "Product designer senior",
     text: "Notre north star : le nombre de mises en relation réussies entre partenaires. Le bilan y contribue et évite les ruptures de parcours des personnes en insertion. L’email d’envoi du bilan manquait dans l’outil : en attendant le développement, je l’envoie moi-même avec Claude et l’API Brevo.",
-    shot: "Capture de l’email à ajouter", metric: ["7 000+", "bilans remplis par les employeurs en 2 mois, chacun envoyé au destinataire le plus pertinent"],
-    todo: "Retours des professionnels." },
+    metric: ["7 000+", "bilans remplis par les employeurs en 2 mois, chacun envoyé au destinataire le plus pertinent"] },
   { meta: "2023-2025", title: "Immersion Facilitée", role: "Product designer senior",
     text: "Notre north star : le nombre d’immersions (conventions validées). Pour la faire croître, j’ai travaillé tout le parcours : l’annuaire des entreprises, l’amélioration du Cerfa dématérialisé, les espaces personnels des professionnels et le bilan d’immersion dématérialisé.",
     shot: "Page d’accueil d’Immersion Facilitée : le titre et les trois entrées candidat, entreprise et prescripteur", img: "immersion-facilitee-home.webp", metric: ["×4,9", "conventions validées par an, de 76 000 en 2023 à 370 000 en 2025"] },
@@ -285,7 +286,7 @@ ${Flush(`
         <h1><span>Concevoir pour les humains.</span> <span>Construire avec l’IA.</span></h1>
         <div class="row">
         <div>
-        <p class="lead">Webdesigner, puis UX lead, product owner et service designer : quinze ans à relier les utilisateurs, la conception et le code. Je pars des besoins réels, je prototype vite et je teste avant de livrer.</p>
+        <p class="lead">Webdesigner, puis UX lead, product owner et service designer : dix-huit ans à relier les utilisateurs, la conception et le code. Je pars des besoins réels, je prototype vite et je teste avant de livrer.</p>
         <div class="cta">${Button("Voir mes projets", "#projets")}${Button("Me contacter", "mailto:" + MAIL, true)}</div>
         </div>
         <img class="portrait" src="portrait.webp" width="640" height="637" alt="Portrait d’Elodie Delaisement, en gravure">
@@ -295,7 +296,7 @@ ${Flush(`
 ${Band("deep", "demarche", "Comprendre avant de construire", `${DoubleDiamond(["Trouver le bon problème", "Développer la bonne solution"], {})}<div class="grid-steps">${STEPS.map(Step).join("")}</div>`)}
 ${Band("paper", "projets", "Projets récents", PROJECTS.map(Project).join(""))}
 ${Band("soft", "references", "Avant, l’UX en équipe produit", Rows(REFS))}
-${Band("paper", "parcours", "Depuis 2008", `<p class="intro">J’ai commencé comme webdesigner et intégratrice, puis j’ai pris de plus en plus de responsabilité sur le produit : UX, design lead, product owner, service designer. J’enseigne aussi le Design Sprint, le product ownership et l’UX.</p>${Rows(PATH)}`)}
+${Band("paper", "parcours", "Depuis 2008", `<p class="intro">J’ai commencé comme webdesigner et intégratrice, puis j’ai pris de plus en plus de responsabilité sur le produit : UX, design lead, product owner, service designer. J’ai aussi enseigné le Design Sprint, le product ownership et l’UX.</p>${Rows(PATH)}`)}
 ${Band("soft", "certifications", "Certifications", `<div class="grid-certs">${CERTS.map(Cert).join("")}</div>`)}
 ${Band("paper", "articles", "Articles et conférences", Rows(ARTICLES))}
 ${Band("accent", "contact", "Parlons de votre produit", `<div class="actions"><p>Missions freelance ou poste en équipe produit, de préférence dans le secteur public. Basée en Île-de-France, en télétravail partout en France.</p>${Button("Par mail", "mailto:" + MAIL)}${Button("Sur LinkedIn", "https://www.linkedin.com/in/delaisement/", true)}</div>`, "end")}
